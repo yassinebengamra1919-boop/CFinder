@@ -1,0 +1,216 @@
+:root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --soft: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0d9488;
+    --accent-dark: #0f766e;
+    --accent-soft: #ccfbf1;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 20px;
+    background: radial-gradient(circle at top, #d5f5ef 0, var(--bg) 420px) no-repeat, var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* ---------- Search screen ---------- */
+#search-card {
+    max-width: 480px;
+    margin: 18vh auto 0;
+    padding: 40px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+#title {
+    margin: 0 0 24px;
+    font-size: 38px;
+    letter-spacing: -1px;
+}
+
+#search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#username {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 14px;
+    font: inherit;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: var(--soft);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#username:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+#search {
+    padding: 12px 22px;
+    font: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#search:hover { background: var(--accent-dark); }
+#search:active { transform: scale(0.97); }
+#search:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Results layout ---------- */
+.main-title,
+.card {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto 18px;
+}
+
+.main-title {
+    padding: 22px 28px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent-dark), #14b8a6);
+    color: #ffffff;
+    font-size: 30px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.card {
+    padding: 22px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    animation: rise 0.35s ease both;
+}
+
+.section-title {
+    margin: 0 0 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.info-item {
+    margin: 0;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Profile: two-column tiles ---------- */
+.profile {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.profile .section-title { grid-column: 1 / -1; margin-bottom: 4px; }
+
+.profile .info-item {
+    padding: 10px 14px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.info-item::first-letter { text-transform: uppercase; }
+
+/* ---------- Contests and ratings: striped rows ---------- */
+.contests .info-item,
+.solved .info-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.contests .info-item:nth-of-type(even),
+.solved .info-item:nth-of-type(even) {
+    background: var(--soft);
+}
+
+.contests .info-item:hover,
+.solved .info-item:hover {
+    background: var(--accent-soft);
+}
+
+/* the "Contests participated in" line */
+.contests .section-title + .info-item {
+    margin-bottom: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+/* ---------- Languages and topics: chips ---------- */
+.languages,
+.topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+}
+
+.languages .section-title,
+.topics .section-title {
+    flex-basis: 100%;
+    margin-bottom: 6px;
+}
+
+.languages .info-item,
+.topics .info-item {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #075985;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.topics .info-item {
+    background: var(--accent-soft);
+    color: #115e59;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 600px) {
+    body { padding: 14px; }
+    #search-card { margin-top: 10vh; padding: 28px 20px; }
+    #search { width: 100%; }
+    .card { padding: 18px; }
+    .main-title { padding: 18px; font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
